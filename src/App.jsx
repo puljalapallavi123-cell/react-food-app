@@ -10,7 +10,7 @@ import {
 
 import Home from "./Home";
 import Veg from "./Veg";
-import NonVeg from "./NonVeg";
+import NonVeg from "./Nonveg";
 import AboutUs from "./AboutUs";
 import Cart from "./Cart";
 
