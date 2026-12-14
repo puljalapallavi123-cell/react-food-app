@@ -1,6 +1,6 @@
 
 import React from "react";
-import "./NonVeg.css";
+import "./Nonveg.css";
 import { useDispatch } from "react-redux";
 import { addToCart } from "./CartSlice";
 
