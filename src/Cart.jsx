@@ -8,6 +8,9 @@ import {
   decreaseQuantity
 } from "./CartSlice";
 
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 import "./Cart.css";
 
 function Cart() {
@@ -18,23 +21,34 @@ function Cart() {
 
   const dispatch = useDispatch();
 
+  // Calculate Grand Total
   const grandTotal = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0
   );
 
+  // Remove Item Function
+  const handleRemove = (id) => {
+    dispatch(removeFromCart(id));
+    toast.error("Item removed from cart!");
+  };
+
   return (
     <div className="cart-container">
 
-      <h1>🛒 My Cart Details</h1>
+      <h1>🛒 My Shopping Cart</h1>
 
       {cartItems.length === 0 ? (
 
-        <h2>Your Cart is Empty!</h2>
+        <div className="empty-cart">
+          <h2>Your Cart is Empty!</h2>
+          <p>Add some fresh products to your cart.</p>
+        </div>
 
       ) : (
 
         <>
+
           <div className="cart-products">
 
             {cartItems.map((item) => (
@@ -44,13 +58,13 @@ function Cart() {
                 <img
                   src={item.image}
                   alt={item.name}
-                  width="120"
                 />
 
                 <h3>{item.name}</h3>
 
-                <h3>Price: ₹{item.price}</h3>
+                <p>Price: ₹{item.price}</p>
 
+                {/* Quantity Controls */}
                 <div className="quantity-controls">
 
                   <button
@@ -73,15 +87,15 @@ function Cart() {
 
                 </div>
 
+                {/* Product Total */}
                 <h3>
                   Total: ₹{item.price * item.quantity}
                 </h3>
 
+                {/* Remove Button */}
                 <button
                   className="remove-btn"
-                  onClick={() =>
-                    dispatch(removeFromCart(item.id))
-                  }
+                  onClick={() => handleRemove(item.id)}
                 >
                   Remove
                 </button>
@@ -92,18 +106,32 @@ function Cart() {
 
           </div>
 
+          {/* Grand Total */}
           <div className="cart-total">
 
-            <h2>Grand Total: ₹{grandTotal}</h2>
+            <h2>
+              Grand Total: ₹{grandTotal}
+            </h2>
+
+            <button className="checkout-btn">
+              Proceed to Checkout
+            </button>
 
           </div>
+
         </>
 
       )}
+
+      {/* Toast Notification */}
+      <ToastContainer
+        position="top-right"
+        autoClose={2000}
+        theme="colored"
+      />
 
     </div>
   );
 }
 
 export default Cart;
-
