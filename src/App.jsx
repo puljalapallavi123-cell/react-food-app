@@ -11,7 +11,7 @@ import {
 import Home from "./Home";
 import Veg from "./Veg";
 import NonVeg from "./Nonveg";
-import AboutUs from "./AboutUs";
+import AboutUs from "./Aboutus";
 import Cart from "./Cart";
 
 import { useSelector } from "react-redux";
