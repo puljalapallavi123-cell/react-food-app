@@ -1,7 +1,7 @@
 
 import React from 'react'
 import { Link } from 'react-router-dom'
-import './AboutUs.css'
+import './Aboutus.css'
 
 function AboutUs() {
   return (
