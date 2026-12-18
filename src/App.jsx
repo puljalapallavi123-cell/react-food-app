@@ -16,7 +16,7 @@ import Veg from "./Veg";
 import NonVeg from "./Nonveg";
 import Snacks from "./Snacks";
 import Fruits from "./Fruits";
-import AboutUs from "./AboutUs";
+import AboutUs from "./Aboutus";
 import Cart from "./Cart";
 
 import "./App.css";
