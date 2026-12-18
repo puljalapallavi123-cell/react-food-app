@@ -1,17 +1,19 @@
 
-import React from "react";
+import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 
 import {
   removeFromCart,
   increaseQuantity,
-  decreaseQuantity
+  decreaseQuantity,
+  clearCart
 } from "./CartSlice";
 
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 import "./Cart.css";
+import QRCode from "react-qr-code";
 
 function Cart() {
 
@@ -21,19 +23,44 @@ function Cart() {
 
   const dispatch = useDispatch();
 
-  // Calculate Grand Total
-  const grandTotal = cartItems.reduce(
-    (total, item) => total + item.price * item.quantity,
+  const [showQR, setShowQR] = useState(false);
+
+  // Calculate Total Amount
+  let totalAmount = cartItems.reduce(
+    (total, item) => total + (item.price * item.quantity),
     0
   );
 
-  // Remove Item Function
+  // Remove Single Item
   const handleRemove = (id) => {
     dispatch(removeFromCart(id));
+    setShowQR(false);
     toast.error("Item removed from cart!");
   };
 
+  // Clear Entire Cart
+  const handleClearCart = () => {
+    dispatch(clearCart());
+    setShowQR(false);
+    toast.success("Cart cleared successfully!");
+  };
+
+  // Proceed to Payment
+  const handleCheckout = () => {
+    if (cartItems.length === 0) {
+      toast.error("Your cart is empty!");
+      return;
+    }
+
+    setShowQR(true);
+  };
+
+  // UPI Payment URL
+  const upiPaymentURL =
+    `upi://pay?pa=7981761837@ybl&pn=NestoStore&am=${totalAmount.toFixed(2)}&cu=INR`;
+
   return (
+
     <div className="cart-container">
 
       <h1>🛒 My Shopping Cart</h1>
@@ -49,6 +76,17 @@ function Cart() {
 
         <>
 
+          {/* Clear Cart Button */}
+          <div className="clear-cart-section">
+            <button
+              className="clear-cart-btn"
+              onClick={handleClearCart}
+            >
+              🗑️ Clear Cart
+            </button>
+          </div>
+
+          {/* Cart Products */}
           <div className="cart-products">
 
             {cartItems.map((item) => (
@@ -68,9 +106,11 @@ function Cart() {
                 <div className="quantity-controls">
 
                   <button
-                    onClick={() =>
-                      dispatch(decreaseQuantity(item.id))
-                    }
+                    onClick={() => {
+                      dispatch(decreaseQuantity(item.id));
+                      setShowQR(false);
+                    }}
+                    disabled={item.quantity <= 1}
                   >
                     -
                   </button>
@@ -78,26 +118,26 @@ function Cart() {
                   <span>{item.quantity}</span>
 
                   <button
-                    onClick={() =>
-                      dispatch(increaseQuantity(item.id))
-                    }
+                    onClick={() => {
+                      dispatch(increaseQuantity(item.id));
+                      setShowQR(false);
+                    }}
                   >
                     +
                   </button>
 
                 </div>
 
-                {/* Product Total */}
                 <h3>
                   Total: ₹{item.price * item.quantity}
                 </h3>
 
-                {/* Remove Button */}
+                {/* Remove Item */}
                 <button
                   className="remove-btn"
                   onClick={() => handleRemove(item.id)}
                 >
-                  Remove
+                  Remove Item
                 </button>
 
               </div>
@@ -110,20 +150,58 @@ function Cart() {
           <div className="cart-total">
 
             <h2>
-              Grand Total: ₹{grandTotal}
+              Grand Total: ₹{totalAmount.toFixed(2)}
             </h2>
 
-            <button className="checkout-btn">
+            <button
+              className="checkout-btn"
+              onClick={handleCheckout}
+            >
               Proceed to Checkout
             </button>
 
           </div>
 
+          {/* UPI QR Code */}
+          {showQR && (
+
+            <div className="payment-section">
+
+              <h2>UPI Payment</h2>
+
+              <h4>
+                Scan UPI QR to Pay ₹{totalAmount.toFixed(2)}
+              </h4>
+
+              <div className="qr-code">
+
+                <QRCode
+                  value={upiPaymentURL}
+                  size={220}
+                />
+
+              </div>
+
+              <p>
+                UPI ID: 7981761837@aybl
+              </p>
+
+              <p>
+                Payee Name: NestoStore
+              </p>
+
+              <p className="payment-note">
+                Scan this QR code using any UPI payment app.
+              </p>
+
+            </div>
+
+          )}
+
         </>
 
       )}
 
-      {/* Toast Notification */}
       <ToastContainer
         position="top-right"
         autoClose={2000}

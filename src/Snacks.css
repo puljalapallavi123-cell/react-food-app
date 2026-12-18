@@ -1,0 +1,120 @@
+
+.snacks-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px 5%;
+  background: #f8f9fa;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+.snacks-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.snacks-header h1 {
+  font-size: 30px;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.snacks-header p {
+  color: #777;
+  font-size: 15px;
+}
+
+.snacks-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.snacks-card {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 12px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.snacks-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.snacks-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.snacks-details {
+  padding: 12px 5px 5px;
+}
+
+.snacks-details h3 {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 7px;
+}
+
+.snacks-details p {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.snacks-details h4 {
+  font-size: 19px;
+  color: #168b45;
+  margin-bottom: 12px;
+}
+
+.snacks-details button {
+  width: 100%;
+  padding: 10px;
+  background: #168b45;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.snacks-details button:hover {
+  background: #0e6531;
+}
+
+@media (max-width: 1000px) {
+  .snacks-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .snacks-page {
+    padding: 20px 4%;
+  }
+
+  .snacks-header h1 {
+    font-size: 23px;
+  }
+
+  .snacks-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .snacks-card img {
+    height: 140px;
+  }
+
+  .snacks-details h3 {
+    font-size: 14px;
+  }
+}
